@@ -1305,7 +1305,6 @@ class Path(str):
         dst.makedirs_p()
 
         sources = self.listdir()
-        _ignored = ignore(self, [item.name for item in sources])
 
         def ignored(item):
             return item.name in _ignored
@@ -1313,7 +1312,6 @@ class Path(str):
         for source in itertools.filterfalse(ignored, sources):
             dest = dst / source.name
             if symlinks and source.islink():
-                target = source.readlink()
                 target.symlink(dest)
             elif source.isdir():
                 source.merge_tree(
