@@ -1617,8 +1617,10 @@ class TempDir(Path):
         # of the temporary directory.
         return self._next_class(self)
 
-    def __exit__(self, exc_type, exc_value, traceback):
-        self.rmtree()
+    def __enter__(self):
+        self._old_dir = self.getcwd()
+        os.chdir(self)
+        return self
 
 
 def _multi_permission_mask(mode):
