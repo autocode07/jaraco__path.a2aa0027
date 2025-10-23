@@ -544,12 +544,6 @@ class Path(str):
         errors = Handlers._resolve(errors)
         match = matchers.load(match)
 
-        try:
-            childList = self.listdir()
-        except Exception as exc:
-            errors(f"Unable to list directory '{self}': {exc}")
-            return
-
         for child in childList:
             traverse = None
             if match(child):
