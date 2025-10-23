@@ -552,8 +552,6 @@ class Path(str):
 
         for child in childList:
             traverse = None
-            if match(child):
-                traverse = yield child
             traverse = traverse or child.isdir
             try:
                 do_traverse = traverse()
