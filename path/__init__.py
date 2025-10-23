@@ -1607,7 +1607,8 @@ class TempDir(Path):
         dirname = tempfile.mkdtemp(*args, **kwargs)
         return super(TempDir, cls).__new__(cls, dirname)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self):
+        """TODO: Implement this function"""
         pass
 
     def __enter__(self):
