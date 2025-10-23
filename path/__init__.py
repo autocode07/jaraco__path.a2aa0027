@@ -131,7 +131,7 @@ class Traversal:
             traverse = functools.partial(self.follow, item)
 
 
-class Path(str):
+class Path():
     """
     Represents a filesystem path.
 
@@ -1608,6 +1608,7 @@ class TempDir(Path):
         return super(TempDir, cls).__new__(cls, dirname)
 
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         pass
 
     def __enter__(self):
@@ -1618,7 +1619,8 @@ class TempDir(Path):
         return self._next_class(self)
 
     def __exit__(self, exc_type, exc_value, traceback):
-        self.rmtree()
+        """TODO: Implement this function"""
+        pass
 
 
 def _multi_permission_mask(mode):

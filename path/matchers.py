@@ -21,8 +21,10 @@ class Base(object):
 
 
 class Null(Base):
+
     def __call__(self, path):
-        return True
+        """TODO: Implement this function"""
+        pass
 
 
 class Pattern(Base):
@@ -55,5 +57,4 @@ class CaseInsensitive(Pattern):
         from path import Path, matchers
         Path('.').files(matchers.CaseInsensitive('*.py'))
     """
-
     normcase = staticmethod(ntpath.normcase)
