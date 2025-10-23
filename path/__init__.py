@@ -562,8 +562,7 @@ class Path(str):
                 continue
 
             if do_traverse:
-                for item in child.walk(errors=errors, match=match):
-                    yield item
+                pass
 
     def walkdirs(self, *args, **kwargs):
         """Iterator over subdirs, recursively."""
